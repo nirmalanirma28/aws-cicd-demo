@@ -8,6 +8,12 @@ Parameters:
             - staging
             - production
 
+    DeploymentBucket:
+        Type: String
+
+    DeploymentKey:
+        Type: String
+
 Resources:
     LambdaExecutionRole:
         Type: AWS::IAM::Role
@@ -38,19 +44,8 @@ Resources:
                 Variables:
                     ENVIRONMENT: !Ref Environment
             Code:
-                ZipFile: |
-                    exports.handler = async (event) => {
-                      const environment = process.env.ENVIRONMENT || "unknown";
-
-                      return {
-                        statusCode: 200,
-                        body: JSON.stringify({
-                          message: "Delivery API is working",
-                          status: "SUCCESS",
-                          environment: environment
-                        })
-                      };
-                    };
+                S3Bucket: !Ref DeploymentBucket
+                S3Key: !Ref DeploymentKey
 
 Outputs:
     LambdaFunctionName:

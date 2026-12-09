@@ -11,11 +11,11 @@ phases:
         commands:
             - npm test
             - mkdir -p deployment
-            - cp template.yaml deployment/
-            - zip -j deployment/lambda-function.zip src/app.js
+            - cp template.yaml deployment/template.yaml
+            - zip -j deployment/lambda-function.zip src/index.js src/app.js
+            - aws s3 cp deployment/lambda-function.zip s3://aws-cicd-demo-deployment-2026-unique/lambda-function.zip
 
 artifacts:
     files:
         - deployment/template.yaml
-        - deployment/lambda-function.zip
     discard-paths: no
