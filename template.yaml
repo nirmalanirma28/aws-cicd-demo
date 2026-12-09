@@ -1,0 +1,62 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AWS CI/CD demo Lambda deployment
+
+Parameters:
+    Environment:
+        Type: String
+        AllowedValues:
+            - staging
+            - production
+
+Resources:
+    LambdaExecutionRole:
+        Type: AWS::IAM::Role
+        Properties:
+            RoleName: !Sub aws-cicd-demo-${Environment}-role
+            AssumeRolePolicyDocument:
+                Version: "2012-10-17"
+                Statement:
+                    - Effect: Allow
+                      Principal:
+                          Service:
+                              - lambda.amazonaws.com
+                      Action:
+                          - sts:AssumeRole
+            ManagedPolicyArns:
+                - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+    DeliveryFunction:
+        Type: AWS::Lambda::Function
+        Properties:
+            FunctionName: !Sub aws-cicd-demo-${Environment}
+            Runtime: nodejs22.x
+            Handler: index.handler
+            Role: !GetAtt LambdaExecutionRole.Arn
+            Timeout: 10
+            MemorySize: 128
+            Environment:
+                Variables:
+                    ENVIRONMENT: !Ref Environment
+            Code:
+                ZipFile: |
+                    exports.handler = async (event) => {
+                      const environment = process.env.ENVIRONMENT || "unknown";
+
+                      return {
+                        statusCode: 200,
+                        body: JSON.stringify({
+                          message: "Delivery API is working",
+                          status: "SUCCESS",
+                          environment: environment
+                        })
+                      };
+                    };
+
+Outputs:
+    LambdaFunctionName:
+        Description: Deployed Lambda function name
+        Value: !Ref DeliveryFunction
+
+    LambdaFunctionArn:
+        Description: Deployed Lambda function ARN
+        Value: !GetAtt DeliveryFunction.Arn

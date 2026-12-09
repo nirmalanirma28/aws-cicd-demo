@@ -5,12 +5,17 @@ phases:
         runtime-versions:
             nodejs: 22
         commands:
-            - npm install
+            - npm ci
 
     build:
         commands:
             - npm test
+            - mkdir -p deployment
+            - cp template.yaml deployment/
+            - zip -j deployment/lambda-function.zip src/app.js
 
 artifacts:
     files:
-        - "**/*"
+        - deployment/template.yaml
+        - deployment/lambda-function.zip
+    discard-paths: no
