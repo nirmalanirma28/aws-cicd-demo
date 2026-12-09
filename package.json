@@ -1,0 +1,12 @@
+{
+  "name": "aws-cicd-demo",
+  "version": "1.0.0",
+  "description": "AWS CI/CD learning project",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
