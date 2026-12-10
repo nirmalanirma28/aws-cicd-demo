@@ -12,10 +12,12 @@ phases:
             - npm test
             - mkdir -p deployment
             - cp template.yaml deployment/template.yaml
+            - cp staging-configuration.json deployment/staging-configuration.json
             - zip -j deployment/lambda-function.zip src/index.js src/app.js
             - aws s3 cp deployment/lambda-function.zip s3://aws-cicd-demo-deployment-2026-unique/lambda-function.zip
 
 artifacts:
     files:
         - deployment/template.yaml
+        - deployment/staging-configuration.json
     discard-paths: no

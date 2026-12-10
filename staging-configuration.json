@@ -1,0 +1,8 @@
+
+{
+  "Parameters": {
+    "Environment": "staging",
+    "DeploymentBucket": "aws-cicd-demo-deployment-2026-unique",
+    "DeploymentKey": "lambda-function.zip"
+  }
+}
